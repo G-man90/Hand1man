@@ -1,0 +1,287 @@
+@font-face {
+    font-family: "Jakarta";
+    src: url("./Jakarta_Sans/PlusJakartaSans-Regular.ttf");
+}
+
+:root {
+    --catering-color: hsl(18, 100%, 62%);
+    --vehicle-color: hsl(0, 100%, 62%);
+    --home-color: hsl(328, 75%, 59%);
+    --laundry-color: hsl(207, 89%, 54%);
+    --delivery-color: hsl(271, 100%, 39%);
+    --janitorial-color: hsl(147, 55%, 49%);
+    --taxi-color: hsl(189, 97%, 31%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+}
+
+html, body {
+    height: 100% auto;
+    margin: 0 auto;
+}
+
+.flex {
+    display: flex;
+}
+
+body {
+    background-color: hsl(0, 0%, 97%);
+    font-family: "Jakarta";
+    text-align: center;
+    padding: 1%;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+header {
+    
+    height: 70px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 100px 35px 100px;
+
+}
+.pfp img{
+    border-radius: 100%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.049);
+    right: 900%;
+    border: solid white 4px;
+    
+}
+.pfp img:hover{
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.256);
+    cursor: pointer;
+}
+.pfp img:active{
+    transform: translateY(1px) scale(0.95);
+}
+
+.logo {
+    font-size: 47px;
+}
+
+input {
+    width: 100%;
+    height: 30px;
+    background-color: hsl(0, 0%, 89%);
+    border: none;
+    font-family: "Jakarta";
+    padding: 0 10px; /* Added padding for better text alignment */
+}
+
+input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+.inputMod {
+    width: 50%; /* Increased default width for better visibility */
+    min-width: 250px; /* Prevent excessive shrinking */
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    background-color: hsl(0, 0%, 89%);
+    padding: 10px;
+    border-radius: 9px;
+}
+
+.inputMod:hover {
+    transition-duration: 0.4s;
+    box-shadow: 0 0px 5px rgba(0, 0, 0, 0.299);
+}
+
+.inputMod:focus-within {
+    border: 2px solid #333;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.search-container {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    width: 100%; /* Full width to avoid constraints */
+    padding-bottom: 20px; /* Space for dropdown */
+    overflow: visible; /* Prevent clipping */
+}
+
+.dropdown {
+    position: absolute;
+    width: 50%; /* Match .inputMod width */
+    min-width: 250px; /* Prevent shrinking */
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    z-index: 1000; /* Ensure on top */
+    display: none;
+    padding: 2px;
+    top: 100%;/* Below input */
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+}
+
+.card-cont {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 50px 100px 0 100px;
+}
+
+.card {
+    background-color: white;
+    height: 100% auto;
+    flex: 1 1 calc(33.333% - 30px);
+    max-width: calc(33.333% - 30px);
+    border-radius: 10px;
+    padding: 30px;
+    cursor: pointer;
+    box-sizing: border-box;
+    border: 3px solid transparent;
+    
+    justify-items: flex-start;
+    flex-direction: column;
+    
+}
+
+hr {
+    width: 100%;
+}
+
+.card p {
+    font-size: 13px;
+}
+
+.card:hover {
+    transition-duration: 0.35s;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+    transform: translateY(-10px) scale(1.02);
+}
+
+.catering:hover {
+    border: 3px solid var(--catering-color);
+    color: var(--catering-color);
+    box-shadow: 0px 5px 10px hsla(18, 100%, 62%, 0.5);
+}
+.catering hr{
+    border: 1.7px solid var(--catering-color);
+}
+.vehicle:hover {
+    border: 3px solid var(--vehicle-color);
+    color: var(--vehicle-color);
+    box-shadow: 0px 5px 10px hsl(0, 100%, 50%, 0.5);
+}
+.vehicle hr{
+    border: 1.7px solid var(--vehicle-color);
+}
+.home:hover {
+    border: 3px solid var(--home-color);
+    color: var(--home-color);
+    box-shadow: 0px 5px 10px hsla(328, 75%, 59%, 0.5);
+}
+.home hr{
+    border: 1.7px solid var(--home-color);
+}
+.laundry:hover {
+    border: 3px solid var(--laundry-color);
+    color: var(--laundry-color);
+    box-shadow: 0px 5px 10px hsla(207, 89%, 54%, 0.5);
+}
+.laundry hr{
+    border: 1.7px solid var(--laundry-color);
+}
+.delivery:hover {
+    border: 3px solid var(--delivery-color);
+    color: var(--delivery-color);
+    box-shadow: 0px 5px 10px hsla(271, 100%, 39%, 0.5);
+}
+.delivery hr{
+    border: 1.7px solid var(--delivery-color);
+}
+.janitorial:hover {
+    border: 3px solid var(--janitorial-color);
+    color: var(--janitorial-color);
+    box-shadow: 0px 5px 10px hsla(147, 55%, 49%, 0.5);
+}
+.janitorial hr{
+    border: 1.7px solid var(--janitorial-color);
+}
+.taxi:hover{
+    border: 3px solid var(--taxi-color);
+    color: var(--taxi-color);
+    box-shadow: 0px 5px 10px hsla(189, 97%, 31%,0.5);
+}
+.taxi hr{
+    border: 1.7px solid var(--taxi-color);
+}
+.stuff{
+    display: none;
+}
+.stuff.show{
+    display: block;
+    width: 300px;
+    height: 100%;
+    position: fixed;
+    background-color: hsl(0, 0%, 94%);
+    display: flex;
+    text-align: center;
+    z-index: 1;
+    left: 0;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.363);
+    flex-direction: column;
+    list-style: none;
+    justify-content: center;
+    gap: 10px;
+}
+.stuff.noshow{
+    display: none;
+}
+.stuff a{
+    text-decoration: none;
+}
+@media (max-width: 900px) {
+    .card{
+        flex: 1 1 calc(50% - 30px);
+        max-width: calc(50% - 30px);
+        
+    }
+    .card-cont{
+        margin: 50px 40px 0 40px;
+    }
+    header{
+        margin: 0 40px 35px 40px;
+    }
+}
+@media (max-width: 700px) {
+    body{
+        overflow-y: scroll;
+    }
+    .card{
+        flex: 1 1 calc(100% - 30px);
+        max-width: calc(100% - 30px);
+
+    }
+    .card-cont{
+        margin: 25px 30px 0 30px;
+    }
+    header{
+        margin: 0 30px 35px 30px;
+    }
+}
+

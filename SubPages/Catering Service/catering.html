@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catering Service</title>
+    <link rel="stylesheet" href="cateringStyles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Leaflet for location reference -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+  </head>
+  <body>
+    <main class="">
+      <a href="../../handiman.html" class="close-btn">&times;</a>
+      <div class="header">
+        <h1 class="logo">Catering Service</h1>
+      </div>
+
+      <form action="" class="form flex">
+        <!-- Location Section -->
+        <div class="form-section">
+          <h3 class="section-title">Location</h3>
+          <div class="location-container">
+            <div class="input-wrapper full-width address-input-wrapper">
+              <label for="addressInput">Delivery Address</label>
+              <div class="location-search-container">
+                <input
+                  type="text"
+                  id="addressInput"
+                  placeholder="Search location near you..."
+                  autocomplete="off"
+                />
+                <div
+                  id="locationSuggestions"
+                  class="location-suggestions"
+                ></div>
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="homeCheckbox" name="home" />
+              <label for="homeCheckbox" class="checkbox-label"
+                >📍 Use my current location</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Time & Date Section -->
+        <div class="form-section">
+          <h3 class="section-title">Schedule</h3>
+          <div class="flex time-date-container">
+            <div class="input-wrapper">
+              <label for="timeInput">Time</label>
+              <input type="time" id="timeInput" name="time" />
+            </div>
+            <div class="input-wrapper">
+              <label for="dateInput">Date</label>
+              <input type="date" id="dateInput" name="date" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Description Section -->
+        <div class="form-section">
+          <h3 class="section-title">Catering Details</h3>
+          <div class="input-wrapper full-width">
+            <label for="descriptionInput">Catering Description</label>
+            <textarea
+              id="descriptionInput"
+              placeholder="Describe your catering needs, menu preferences, number of guests, dietary restrictions, etc."
+              rows="6"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-container">
+          <button type="button" class="locate-btn" id="locateCatererBtn">
+            Find Available Caterers
+          </button>
+        </div>
+      </form>
+
+      <!-- Caterers Modal -->
+      <div id="caterersModal" class="modal">
+        <div class="modal-content">
+          <span class="close-modal">&times;</span>
+          <h2>Available Caterers</h2>
+          <div id="caterersList" class="caterers-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Leaflet JS for location reference -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

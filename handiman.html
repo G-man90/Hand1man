@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logoHandiman.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <title>Handiman</title>
+</head>
+<body class="flex"> 
+    <ul class="stuff" id="stuff">
+        <div class="pfp">
+            <a class="pfpClick" id="pfpClick"><img src="./images/pfp.png" alt="pfp" width="50px"></a>
+            
+        </div>
+        <li><a href="#">Ongoing Services</a></li>
+        <li><a href="#">FInished Services</a></li>
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Settings</a></li>
+    </ul>
+    <header class="flex">
+        <!-- <div class="pfp">
+            <a class="pfpClick" id="pfpClick"><img src="./images/pfp.png" alt="pfp" width="50px"></a>
+            
+        </div> -->
+        <div>
+            <h1 class="logo">Handiman</h1>
+        </div>
+        <div></div>
+    </header>
+    <main>
+        <div class="search-container flex">
+            <p>What help do you need?</p>
+            <div class="inputMod flex">
+                <input 
+                    type="text" 
+                    name="service_search" 
+                    id="searchInput" 
+                    placeholder="Service e.g., Catering, Laundry, Car repair..." 
+                    aria-label="Search for services"
+                >
+            </div>
+            <div id="dropdown" class="dropdown" role="listbox"></div>
+        </div>
+    </main>
+    <section>
+        <div class="card-cont flex">
+            <div class="card catering flex" id="catering">
+                <h2>Catering Services</h2>
+                <hr>
+                <p>Professional meal preparation and delivery for events, parties, and daily needs. We handle cooking, serving, and cleanup so you can enjoy your moments stress-free.</p>
+            </div>
+            <div class="card vehicle flex" id="vehicle">
+                <h2>Car Services</h2>
+                <hr>
+                <p>On-demand car maintenance, repairs, washing, and diagnostics at your location. Fast and reliable services to keep your vehicle running smoothly.</p>
+            </div>
+            <div class="card home flex" id="home">
+                <h2>Home Services</h2>
+                <hr>
+                <p>Skilled handymen for plumbing, electrical, appliance repair, furniture assembly, and more. Quality work that makes your home safer and more comfortable.</p>
+            </div>
+            <div class="card laundry flex" id="laundry">
+                <h2>Laundry Services</h2>
+                <hr>
+                <p>Pickup and delivery laundry services including washing, drying, folding, and ironing. Clean clothes delivered fresh to your doorstep.</p>
+            </div>
+            <div class="card delivery flex" id="delivery">
+                <h2>Delivery and Pickup Services</h2>
+                <hr>
+                <p>Fast, reliable parcel and food delivery within your city. Schedule pickups and track deliveries all in one place.</p>
+            </div>
+            <div class="card janitorial flex" id="janitorial">
+                <h2>Janitorial Services</h2>
+                <hr>
+                <p>Residential and commercial cleaning, including deep cleaning, disinfection, and routine upkeep. Trusted professionals for spotless spaces.</p>
+            </div>
+            <div class="card taxi flex" id="taxi">
+                <h2>Taxi Services</h2>
+                <hr>
+                <p>Get quick on-demand transportation at any location of your choosing. Certified drivers to get you to your destination both safe and sound.</p>
+            </div>
+            <div class="card janitorial flex" id="janitorial">
+                <h2>Janitorial Services</h2>
+                <hr>
+                <p>Residential and commercial cleaning, including deep cleaning, disinfection, and routine upkeep. Trusted professionals for spotless spaces.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,112 @@
+@font-face {
+    font-family: "Jakarta";
+    src: url("./PlusJakartaSans-Regular.ttf");
+}
+*{
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    margin: 0 auto;
+}
+h2,p{
+    margin: 0;
+}
+h2{
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+p,label{
+    color: hsl(0, 0%, 21%);
+    font-size: 13px;
+}
+label{
+    font-size: 13px;
+}
+body{
+    background-color: hsl(0, 0%, 98%);
+    font-family: "Jakarta";
+    justify-content: center;
+}
+input{
+    font-family: "Jakarta";
+}
+.flex{
+    display: flex;
+}
+.container{
+    height: 100%;
+    width: 550px;
+    padding: 30px;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+}
+.loginHead{
+    margin-bottom: 20px;
+}
+.loginInput{
+    background-color: hsl(0, 0%, 87%);
+    width: 100%;
+    padding: 10px;
+    height: 47px;
+    margin-block: 5px;
+    border-radius: 10px;
+}
+.loginInput:focus-within {
+    border: 2px solid #333;
+}
+input{
+    background-color: transparent;
+    border: none;
+    width: 100%;
+}
+input:focus{
+    border: none;
+    outline: none;
+}
+form{
+    justify-content: left;
+}
+form div{
+    margin-block: 15px;
+}
+button{
+    background-color: hsl(0, 0%, 26%);
+    color: white;
+    font-family: "Jakarta";
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    height: 47px;
+    margin-block: 30px;
+    
+}
+button:hover{
+    scale: 1.01;
+}
+button:active{
+    scale: 0.99;
+}
+.links{
+    text-align: center;
+    
+}
+.links a{
+    text-decoration: none;
+    color: hsl(0, 0%, 21%);
+}
+.links p{
+    margin: 10px;
+}
+.links a:active{
+    text-decoration: underline ;
+}
+
+@media (max-width: 625px) {
+    .container{
+        scale: 0.9;
+        padding: 10px;
+        width: 100%;
+    }
+}
