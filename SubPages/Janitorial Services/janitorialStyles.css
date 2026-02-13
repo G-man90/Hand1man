@@ -1,0 +1,6 @@
+:root {
+  --accent: hsl(147, 55%, 49%);
+  --accent-dark: hsl(147, 55%, 49%);
+  --accent-quiet: hsla(147, 55%, 49%, 0.14);
+  --page-bg: hsl(145, 50%, 96%);
+}

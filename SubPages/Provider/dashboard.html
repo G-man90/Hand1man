@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provider Dashboard | Handiman</title>
+    <link rel="stylesheet" href="../shared/portal.css" />
+    <script src="../shared/app-core.js"></script>
+    <script src="../shared/portal.js" defer></script>
+    <script src="./provider.js" defer></script>
+  </head>
+  <body>
+    <div class="portal-shell">
+      <aside class="portal-nav">
+        <div class="portal-brand">
+          <img src="../../images/logoHandiman.png" alt="Handiman" />
+          <div>
+            <h1>Provider</h1>
+            <p>Service Operations</p>
+          </div>
+          <button class="menu-btn" data-menu-close>&times;</button>
+        </div>
+        <div class="portal-links">
+          <a href="../../handiman.html">Home</a>
+          <a href="../App/ongoing.html">My Ongoing</a>
+          <a href="../App/finished.html">History</a>
+          <a href="../App/account.html">Account</a>
+          <a href="../App/settings.html">Settings</a>
+          <a href="../App/notifications.html">Notifications</a>
+          <a href="../Admin/login.html">Admin</a>
+          <button type="button" data-logout>Logout</button>
+        </div>
+        <div class="portal-user" data-user-block></div>
+      </aside>
+
+      <main class="portal-main">
+        <div class="portal-topbar">
+          <button class="menu-btn" data-menu-open>&#9776;</button>
+          <div class="portal-title">
+            <h2>Provider Dashboard</h2>
+            <p>Receive request updates, accept jobs, and close completed services.</p>
+          </div>
+          <a class="action-link" href="../App/support.html">Support</a>
+        </div>
+
+        <section id="providerContent" class="grid"></section>
+      </main>
+    </div>
+  </body>
+</html>

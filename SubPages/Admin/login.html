@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Handiman</title>
+    <link rel="stylesheet" href="../shared/portal.css" />
+    <script src="../shared/app-core.js"></script>
+    <script src="./admin-login.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card" style="max-width: 740px;">
+        <aside class="auth-side">
+          <img src="../../images/logoHandiman.png" alt="Handiman" width="56" height="56" />
+          <h2>Admin Access</h2>
+          <p>Login to supervise users, providers, and request lifecycles.</p>
+          <p class="auth-note">
+            Default admin:<br />
+            <strong>admin@handiman.com</strong><br />
+            <strong>admin123</strong>
+          </p>
+        </aside>
+        <section class="auth-main">
+          <h3>Admin Login</h3>
+          <form id="adminLoginForm">
+            <label for="adminEmail">Email</label>
+            <input type="email" id="adminEmail" value="admin@handiman.com" required />
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" value="admin123" required />
+            <div class="inline-actions">
+              <button type="submit" class="btn primary">Login as Admin</button>
+              <a href="../../handiman.html" class="btn">Back Home</a>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

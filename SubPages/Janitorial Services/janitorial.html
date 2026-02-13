@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Janitorial Services</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
+    <link rel="stylesheet" href="janitorialStyles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+  </head>
+  <body class="service-page" data-service="janitorial">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
+
+      <header class="hero">
+        <p class="eyebrow">Handiman Clean</p>
+        <h1>Janitorial Services</h1>
+        <p class="subtitle">
+          Keep homes and offices spotless with scheduled cleanings. Choose the
+          space type, frequency, and any focus areas.
+        </p>
+        <div class="hero-meta">
+          <span>Background-checked staff</span>
+          <span>Eco-friendly options</span>
+          <span>Custom checklists</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Cleaning Request</h2>
+          <p>Let us know the space details and cleaning preferences.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Location</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="janitorialAddress">Service Address</label>
+              <div class="location-search">
+                <input
+                  type="text"
+                  id="janitorialAddress"
+                  data-address-input="janitorial"
+                  placeholder="Search service address..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                id="janitorialUseLocation"
+                data-address-target="janitorial"
+              />
+              <label for="janitorialUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">
+                Pinpoint the site so crews know where to arrive.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Space Details</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="spaceType">Space Type</label>
+                <select id="spaceType">
+                  <option>Office</option>
+                  <option>Residential</option>
+                  <option>Retail</option>
+                  <option>Medical</option>
+                  <option>Post-construction</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="spaceSize">Approx. Size</label>
+                <select id="spaceSize">
+                  <option>Small (1-2 rooms)</option>
+                  <option>Medium (3-5 rooms)</option>
+                  <option>Large (6+ rooms)</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="cleaningFrequency">Frequency</label>
+                <select id="cleaningFrequency">
+                  <option>One-time deep clean</option>
+                  <option>Weekly</option>
+                  <option>Bi-weekly</option>
+                  <option>Monthly</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Schedule</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="janitorialDate">Date</label>
+                <input type="date" id="janitorialDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="janitorialTime">Arrival Time</label>
+                <input type="time" id="janitorialTime" name="time" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Checklist</h3>
+            <div class="input-wrapper">
+              <label for="janitorialNotes">Priority areas</label>
+              <textarea
+                id="janitorialNotes"
+                rows="5"
+                placeholder="Lobbies, restrooms, windows, trash removal, etc."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="primary-btn">Find a Crew</button>
+            <button type="button" class="ghost-btn">Save Request</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../shared/app-core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="../shared/service.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laundry Services</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
+    <link rel="stylesheet" href="laundryStyles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+  </head>
+  <body class="service-page" data-service="laundry">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
+
+      <header class="hero">
+        <p class="eyebrow">Handiman Laundry</p>
+        <h1>Laundry Services</h1>
+        <p class="subtitle">
+          Schedule a pickup and we will return clean, folded clothes to your
+          door. Choose wash preferences and timing.
+        </p>
+        <div class="hero-meta">
+          <span>Pickup & drop-off</span>
+          <span>Same-day options</span>
+          <span>Fresh fold guarantee</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Laundry Request</h2>
+          <p>Tell us where to pick up and how you like it cleaned.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Pickup Location</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="laundryAddress">Pickup Address</label>
+              <div class="location-search">
+                <input
+                  type="text"
+                  id="laundryAddress"
+                  data-address-input="laundry"
+                  placeholder="Search pickup location..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                id="laundryUseLocation"
+                data-address-target="laundry"
+              />
+              <label for="laundryUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">
+                Set the pickup point for the driver to find your doorstep.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Preferences</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="washType">Wash Type</label>
+                <select id="washType">
+                  <option>Wash & fold</option>
+                  <option>Delicates</option>
+                  <option>Dry clean</option>
+                  <option>Ironing only</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="detergent">Detergent</label>
+                <select id="detergent">
+                  <option>Standard</option>
+                  <option>Hypoallergenic</option>
+                  <option>Fragrance-free</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="loadSize">Load Size</label>
+                <select id="loadSize">
+                  <option>Small (1-2 bags)</option>
+                  <option>Medium (3-4 bags)</option>
+                  <option>Large (5+ bags)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Schedule</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="laundryDate">Date</label>
+                <input type="date" id="laundryDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="laundryTime">Pickup Time</label>
+                <input type="time" id="laundryTime" name="time" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Notes</h3>
+            <div class="input-wrapper">
+              <label for="laundryNotes">Special instructions</label>
+              <textarea
+                id="laundryNotes"
+                rows="5"
+                placeholder="Stain treatment, hang dry, or delivery instructions."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="primary-btn">Find Laundry Pro</button>
+            <button type="button" class="ghost-btn">Save Request</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../shared/app-core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="../shared/service.js"></script>
+  </body>
+</html>

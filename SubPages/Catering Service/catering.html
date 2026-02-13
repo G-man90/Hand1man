@@ -4,101 +4,155 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Catering Service</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
     <link rel="stylesheet" href="cateringStyles.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Leaflet for location reference -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
     />
   </head>
-  <body>
-    <main class="">
-      <a href="../../handiman.html" class="close-btn">&times;</a>
-      <div class="header">
-        <h1 class="logo">Catering Service</h1>
-      </div>
+  <body class="service-page" data-service="catering">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
 
-      <form action="" class="form flex">
-        <!-- Location Section -->
-        <div class="form-section">
-          <h3 class="section-title">Location</h3>
-          <div class="location-container">
-            <div class="input-wrapper full-width address-input-wrapper">
-              <label for="addressInput">Delivery Address</label>
-              <div class="location-search-container">
+      <header class="hero">
+        <p class="eyebrow">Handiman Events</p>
+        <h1>Catering Service</h1>
+        <p class="subtitle">
+          Let us handle the food, setup, and service for your next event. Share
+          the guest count, menu style, and timing.
+        </p>
+        <div class="hero-meta">
+          <span>Chef-led menus</span>
+          <span>Event-ready staff</span>
+          <span>Custom dietary options</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Request Details</h2>
+          <p>Create a catering brief in a few steps.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Event</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="eventType">Event Type</label>
+                <select id="eventType" name="eventType">
+                  <option>Corporate event</option>
+                  <option>Private party</option>
+                  <option>Wedding</option>
+                  <option>Birthday</option>
+                  <option>Community gathering</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="guestCount">Guest Count</label>
+                <input
+                  type="number"
+                  id="guestCount"
+                  min="10"
+                  placeholder="e.g. 80"
+                />
+              </div>
+              <div class="input-wrapper">
+                <label for="serviceStyle">Service Style</label>
+                <select id="serviceStyle" name="serviceStyle">
+                  <option>Buffet</option>
+                  <option>Plated service</option>
+                  <option>Family style</option>
+                  <option>Drop-off only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Location</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="cateringAddress">Event Address</label>
+              <div class="location-search">
                 <input
                   type="text"
-                  id="addressInput"
-                  placeholder="Search location near you..."
+                  id="cateringAddress"
+                  class="address-input"
+                  data-address-input="catering"
+                  placeholder="Search for the venue address..."
                   autocomplete="off"
                 />
-                <div
-                  id="locationSuggestions"
-                  class="location-suggestions"
-                ></div>
+                <div class="location-suggestions"></div>
               </div>
             </div>
             <div class="checkbox-wrapper">
-              <input type="checkbox" id="homeCheckbox" name="home" />
-              <label for="homeCheckbox" class="checkbox-label"
-                >📍 Use my current location</label
-              >
+              <input
+                type="checkbox"
+                id="cateringUseLocation"
+                data-address-target="catering"
+              />
+              <label for="cateringUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">
+                Drop a pin on the venue to help caterers plan setup logistics.
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Time & Date Section -->
-        <div class="form-section">
-          <h3 class="section-title">Schedule</h3>
-          <div class="flex time-date-container">
+          <div class="form-section">
+            <h3>Schedule</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="cateringDate">Date</label>
+                <input type="date" id="cateringDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="cateringTime">Service Time</label>
+                <input type="time" id="cateringTime" name="time" />
+              </div>
+              <div class="input-wrapper">
+                <label for="setupTime">Setup Arrival</label>
+                <input type="time" id="setupTime" name="setupTime" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Menu Notes</h3>
             <div class="input-wrapper">
-              <label for="timeInput">Time</label>
-              <input type="time" id="timeInput" name="time" />
+              <label for="cateringDetails">Menu & preferences</label>
+              <textarea
+                id="cateringDetails"
+                rows="5"
+                placeholder="Share cuisine preferences, dietary restrictions, and equipment needs."
+              ></textarea>
             </div>
-            <div class="input-wrapper">
-              <label for="dateInput">Date</label>
-              <input type="date" id="dateInput" name="date" />
+            <div class="info-card">
+              Provide allergy lists or required certifications for your venue.
             </div>
           </div>
-        </div>
 
-        <!-- Description Section -->
-        <div class="form-section">
-          <h3 class="section-title">Catering Details</h3>
-          <div class="input-wrapper full-width">
-            <label for="descriptionInput">Catering Description</label>
-            <textarea
-              id="descriptionInput"
-              placeholder="Describe your catering needs, menu preferences, number of guests, dietary restrictions, etc."
-              rows="6"
-            ></textarea>
+          <div class="button-row">
+            <button type="button" class="primary-btn">
+              Find Caterers
+            </button>
+            <button type="button" class="ghost-btn">Save Event</button>
           </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="button-container">
-          <button type="button" class="locate-btn" id="locateCatererBtn">
-            Find Available Caterers
-          </button>
-        </div>
-      </form>
-
-      <!-- Caterers Modal -->
-      <div id="caterersModal" class="modal">
-        <div class="modal-content">
-          <span class="close-modal">&times;</span>
-          <h2>Available Caterers</h2>
-          <div id="caterersList" class="caterers-list"></div>
-        </div>
-      </div>
+        </form>
+      </section>
     </main>
 
-    <!-- Leaflet JS for location reference -->
+    <script src="../shared/app-core.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="script.js"></script>
+    <script src="../shared/service.js"></script>
   </body>
 </html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Handiman</title>
+    <link rel="stylesheet" href="../shared/portal.css" />
+    <script src="../shared/app-core.js"></script>
+    <script src="../shared/portal.js" defer></script>
+    <script src="./admin-dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="portal-shell">
+      <aside class="portal-nav">
+        <div class="portal-brand">
+          <img src="../../images/logoHandiman.png" alt="Handiman" />
+          <div>
+            <h1>Handiman</h1>
+            <p>Admin Console</p>
+          </div>
+          <button class="menu-btn" data-menu-close>&times;</button>
+        </div>
+        <div class="portal-links">
+          <a href="../../handiman.html">Home</a>
+          <a href="./dashboard.html" class="active">Dashboard</a>
+          <a href="../App/support.html">Support</a>
+          <button type="button" data-logout>Logout</button>
+        </div>
+        <div class="portal-user" data-user-block></div>
+      </aside>
+
+      <main class="portal-main">
+        <div class="portal-topbar">
+          <button class="menu-btn" data-menu-open>&#9776;</button>
+          <div class="portal-title">
+            <h2>Admin Dashboard</h2>
+            <p>Supervise requests, reassign providers, and monitor accounts.</p>
+          </div>
+          <a class="action-link" href="../../handiman.html">Public Site</a>
+        </div>
+
+        <section id="adminContent" class="grid"></section>
+      </main>
+    </div>
+  </body>
+</html>

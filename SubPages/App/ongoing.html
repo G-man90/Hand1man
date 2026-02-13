@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ongoing Services | Handiman</title>
+    <link rel="stylesheet" href="../shared/portal.css" />
+    <script src="../shared/app-core.js"></script>
+    <script src="../shared/portal.js" defer></script>
+    <script src="./app-pages.js" defer></script>
+  </head>
+  <body data-page="ongoing">
+    <div class="portal-shell">
+      <aside class="portal-nav">
+        <div class="portal-brand">
+          <img src="../../images/logoHandiman.png" alt="Handiman" />
+          <div>
+            <h1>Handiman</h1>
+            <p>Customer Space</p>
+          </div>
+          <button class="menu-btn" data-menu-close>&times;</button>
+        </div>
+        <div class="portal-links">
+          <a href="../../handiman.html">Home</a>
+          <a href="./ongoing.html" data-nav="ongoing">Ongoing Services</a>
+          <a href="./finished.html" data-nav="finished">Finished Services</a>
+          <a href="./account.html" data-nav="account">Account</a>
+          <a href="./settings.html" data-nav="settings">Settings</a>
+          <a href="./notifications.html" data-nav="notifications">Notifications</a>
+          <a href="./support.html" data-nav="support">Support</a>
+          <a href="../Provider/dashboard.html" data-role-link="provider">Provider Portal</a>
+          <a href="../Admin/login.html">Admin</a>
+        </div>
+        <div class="portal-user" data-user-block></div>
+      </aside>
+
+      <main class="portal-main">
+        <div class="portal-topbar">
+          <button class="menu-btn" data-menu-open>&#9776;</button>
+          <div class="portal-title">
+            <h2>Ongoing Services</h2>
+            <p>Track requests currently in progress.</p>
+          </div>
+          <a class="action-link" href="../../handiman.html">New Request</a>
+        </div>
+        <section data-content></section>
+      </main>
+    </div>
+  </body>
+</html>

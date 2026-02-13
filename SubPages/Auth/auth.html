@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login & Sign Up | Handiman</title>
+    <link rel="stylesheet" href="../shared/portal.css" />
+    <script src="../shared/app-core.js"></script>
+    <script src="../shared/google-config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="./auth.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card">
+        <aside class="auth-side">
+          <img src="../../images/logoHandiman.png" alt="Handiman" width="56" height="56" />
+          <h2>Welcome Back</h2>
+          <p>
+            Access customer requests, provider updates, and admin tools from one secure account.
+          </p>
+          <p class="auth-note">
+            Admin default login: <strong>admin@handiman.com</strong> / <strong>admin123</strong>
+          </p>
+        </aside>
+
+        <section class="auth-main">
+          <div class="tabs">
+            <button type="button" id="loginTab" class="active">Login</button>
+            <button type="button" id="signupTab">Sign Up</button>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-row">
+              <div>
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required />
+              </div>
+              <div>
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required />
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="btn primary">Login</button>
+              <a class="btn" href="../Admin/login.html">Admin Login</a>
+            </div>
+          </form>
+
+          <form id="signupForm" class="hidden">
+            <div class="form-row">
+              <div>
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" required />
+              </div>
+              <div>
+                <label for="signupPhone">Phone</label>
+                <input type="tel" id="signupPhone" placeholder="+1 555 123 4567" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" required />
+              </div>
+              <div>
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="signupRole">Account Type</label>
+                <select id="signupRole">
+                  <option value="user">Normal User</option>
+                  <option value="provider">Service Provider</option>
+                </select>
+              </div>
+              <div id="businessNameWrap" class="hidden">
+                <label for="businessName">Business Name</label>
+                <input type="text" id="businessName" />
+              </div>
+            </div>
+            <div id="providerFields" class="hidden">
+              <label>Services Offered</label>
+              <div class="inline-actions">
+                <label><input type="checkbox" value="home" class="provider-service" /> Home</label>
+                <label><input type="checkbox" value="vehicle" class="provider-service" /> Vehicle</label>
+                <label><input type="checkbox" value="laundry" class="provider-service" /> Laundry</label>
+                <label><input type="checkbox" value="delivery" class="provider-service" /> Delivery</label>
+                <label><input type="checkbox" value="catering" class="provider-service" /> Catering</label>
+                <label><input type="checkbox" value="janitorial" class="provider-service" /> Janitorial</label>
+                <label><input type="checkbox" value="taxi" class="provider-service" /> Taxi</label>
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="btn primary">Create Account</button>
+            </div>
+          </form>
+
+          <hr />
+          <p class="muted">Continue with Google</p>
+          <div id="googleButton"></div>
+          <p id="googleNote" class="auth-note"></p>
+
+          <p class="auth-note">
+            By continuing, you agree to Handiman terms. You can switch to provider mode later in Account.
+          </p>
+          <p class="auth-note"><a href="../../handiman.html">Back to home</a></p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

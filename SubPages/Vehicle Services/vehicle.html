@@ -1,105 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Car Services</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
     <link rel="stylesheet" href="vehicleStyles.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Leaflet for location reference -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
     />
-</head>
-<body>
-    <main class="">
-      <a href="../../handiman.html" class="close-btn">&times;</a>
-      <div class="header">
-        <h1 class="logo">Car Service</h1>
-      </div>
+  </head>
+  <body class="service-page" data-service="vehicle">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
 
-      <form action="" class="form flex">
-        <!-- Location Section -->
-        <div class="form-section">
-          <h3 class="section-title">Location</h3>
-          <div class="location-container">
-            <div class="input-wrapper full-width address-input-wrapper">
-              <label for="addressInput">Delivery Address</label>
-              <div class="location-search-container">
+      <header class="hero">
+        <p class="eyebrow">Handiman Auto</p>
+        <h1>Car Services</h1>
+        <p class="subtitle">
+          Request mobile car care, repairs, or diagnostics at your location.
+          Tell us the issue and we will send a vetted mechanic.
+        </p>
+        <div class="hero-meta">
+          <span>ASE-certified mechanics</span>
+          <span>On-site diagnostics</span>
+          <span>Parts sourcing help</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Service Request</h2>
+          <p>Share your vehicle details and service location.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Vehicle</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="vehicleMake">Make</label>
+                <input id="vehicleMake" placeholder="e.g. Toyota" />
+              </div>
+              <div class="input-wrapper">
+                <label for="vehicleModel">Model</label>
+                <input id="vehicleModel" placeholder="e.g. Camry" />
+              </div>
+              <div class="input-wrapper">
+                <label for="vehicleYear">Year</label>
+                <input id="vehicleYear" placeholder="e.g. 2018" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Location</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="vehicleAddress">Service Address</label>
+              <div class="location-search">
                 <input
                   type="text"
-                  id="addressInput"
-                  placeholder="Search location near you..."
+                  id="vehicleAddress"
+                  data-address-input="vehicle"
+                  placeholder="Search service location..."
                   autocomplete="off"
                 />
-                <div
-                  id="locationSuggestions"
-                  class="location-suggestions"
-                ></div>
+                <div class="location-suggestions"></div>
               </div>
             </div>
             <div class="checkbox-wrapper">
-              <input type="checkbox" id="homeCheckbox" name="home" />
-              <label for="homeCheckbox" class="checkbox-label"
-                >📍 Use my current location</label
-              >
+              <input
+                type="checkbox"
+                id="vehicleUseLocation"
+                data-address-target="vehicle"
+              />
+              <label for="vehicleUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">
+                Share the exact parking spot so the mechanic can find you.
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Time & Date Section -->
-        <div class="form-section">
-          <h3 class="section-title">Schedule</h3>
-          <div class="flex time-date-container">
+          <div class="form-section">
+            <h3>Schedule</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="vehicleDate">Date</label>
+                <input type="date" id="vehicleDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="vehicleTime">Arrival Time</label>
+                <input type="time" id="vehicleTime" name="time" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Issue Details</h3>
             <div class="input-wrapper">
-              <label for="timeInput">Time</label>
-              <input type="time" id="timeInput" name="time" />
-            </div>
-            <div class="input-wrapper">
-              <label for="dateInput">Date</label>
-              <input type="date" id="dateInput" name="date" />
+              <label for="vehicleNotes">Describe the issue</label>
+              <textarea
+                id="vehicleNotes"
+                rows="5"
+                placeholder="Symptoms, warning lights, or parts already replaced."
+              ></textarea>
             </div>
           </div>
-        </div>
 
-        <!-- Description Section -->
-        <div class="form-section">
-          <h3 class="section-title">Catering Details</h3>
-          <div class="input-wrapper full-width">
-            <label for="descriptionInput">Catering Description</label>
-            <textarea
-              id="descriptionInput"
-              placeholder="Describe your catering needs, menu preferences, number of guests, dietary restrictions, etc."
-              rows="6"
-            ></textarea>
+          <div class="button-row">
+            <button type="button" class="primary-btn">Find a Mechanic</button>
+            <button type="button" class="ghost-btn">Save Request</button>
           </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="button-container">
-          <button type="button" class="locate-btn" id="locateCatererBtn">
-            Find Available Caterers
-          </button>
-        </div>
-      </form>
-
-      <!-- Caterers Modal -->
-      <div id="caterersModal" class="modal">
-        <div class="modal-content">
-          <span class="close-modal">&times;</span>
-          <h2>Available Caterers</h2>
-          <div id="caterersList" class="caterers-list"></div>
-        </div>
-      </div>
+        </form>
+      </section>
     </main>
 
-
-    <!-- Leaflet JS for location reference -->
+    <script src="../shared/app-core.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="script.js"></script>
-</body>
+    <script src="../shared/service.js"></script>
+  </body>
 </html>

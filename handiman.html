@@ -1,92 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" sizes="32x32" href="./images/logoHandiman.png">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Handiman</title>
-</head>
-<body class="flex"> 
-    <ul class="stuff" id="stuff">
-        <div class="pfp">
-            <a class="pfpClick" id="pfpClick"><img src="./images/pfp.png" alt="pfp" width="50px"></a>
-            
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/logoHandiman.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="./SubPages/shared/app-core.js"></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <img src="./images/logoHandiman.png" alt="Handiman" />
+          <div>
+            <h1>Handiman</h1>
+            <p>Service Platform</p>
+          </div>
+          <button id="closeSidebar" class="icon-btn" aria-label="Close menu">&times;</button>
         </div>
-        <li><a href="#">Ongoing Services</a></li>
-        <li><a href="#">FInished Services</a></li>
-        <li><a href="#">Account</a></li>
-        <li><a href="#">Settings</a></li>
-    </ul>
-    <header class="flex">
-        <!-- <div class="pfp">
-            <a class="pfpClick" id="pfpClick"><img src="./images/pfp.png" alt="pfp" width="50px"></a>
-            
-        </div> -->
-        <div>
-            <h1 class="logo">Handiman</h1>
+
+        <nav class="sidebar-nav">
+          <a href="handiman.html" class="is-active">Home</a>
+          <a href="./SubPages/App/ongoing.html" data-protected="true">Ongoing Services</a>
+          <a href="./SubPages/App/finished.html" data-protected="true">Finished Services</a>
+          <a href="./SubPages/App/account.html" data-protected="true">Account</a>
+          <a href="./SubPages/App/settings.html" data-protected="true">Settings</a>
+          <a href="./SubPages/App/notifications.html" data-protected="true">Notifications</a>
+          <a href="./SubPages/App/support.html">Support</a>
+          <a href="./SubPages/Provider/dashboard.html" data-role="provider">Provider Portal</a>
+          <a href="./SubPages/Admin/login.html">Admin</a>
+        </nav>
+
+        <div class="sidebar-user" id="sidebarUser">
+          <p>Not signed in</p>
+          <a class="sidebar-auth-link" href="./SubPages/Auth/auth.html">Login / Sign up</a>
         </div>
-        <div></div>
-    </header>
-    <main>
-        <div class="search-container flex">
-            <p>What help do you need?</p>
-            <div class="inputMod flex">
-                <input 
-                    type="text" 
-                    name="service_search" 
-                    id="searchInput" 
-                    placeholder="Service e.g., Catering, Laundry, Car repair..." 
-                    aria-label="Search for services"
-                >
+      </aside>
+
+      <div class="content-shell">
+        <header class="topbar">
+          <button id="openSidebar" class="icon-btn" aria-label="Open menu">&#9776;</button>
+          <div class="topbar-title">
+            <h2>Find Reliable Service Providers</h2>
+            <p>Book, track, and manage every request in one place.</p>
+          </div>
+          <button id="topAuthButton" class="top-auth-btn">Login</button>
+        </header>
+
+        <main>
+          <section class="search-section">
+            <label for="searchInput">What help do you need?</label>
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Try: catering, laundry pickup, plumbing, courier..."
+                autocomplete="off"
+              />
+              <div id="dropdown" class="dropdown"></div>
             </div>
-            <div id="dropdown" class="dropdown" role="listbox"></div>
-        </div>
-    </main>
-    <section>
-        <div class="card-cont flex">
-            <div class="card catering flex" id="catering">
-                <h2>Catering Services</h2>
-                <hr>
-                <p>Professional meal preparation and delivery for events, parties, and daily needs. We handle cooking, serving, and cleanup so you can enjoy your moments stress-free.</p>
-            </div>
-            <div class="card vehicle flex" id="vehicle">
-                <h2>Car Services</h2>
-                <hr>
-                <p>On-demand car maintenance, repairs, washing, and diagnostics at your location. Fast and reliable services to keep your vehicle running smoothly.</p>
-            </div>
-            <div class="card home flex" id="home">
-                <h2>Home Services</h2>
-                <hr>
-                <p>Skilled handymen for plumbing, electrical, appliance repair, furniture assembly, and more. Quality work that makes your home safer and more comfortable.</p>
-            </div>
-            <div class="card laundry flex" id="laundry">
-                <h2>Laundry Services</h2>
-                <hr>
-                <p>Pickup and delivery laundry services including washing, drying, folding, and ironing. Clean clothes delivered fresh to your doorstep.</p>
-            </div>
-            <div class="card delivery flex" id="delivery">
-                <h2>Delivery and Pickup Services</h2>
-                <hr>
-                <p>Fast, reliable parcel and food delivery within your city. Schedule pickups and track deliveries all in one place.</p>
-            </div>
-            <div class="card janitorial flex" id="janitorial">
-                <h2>Janitorial Services</h2>
-                <hr>
-                <p>Residential and commercial cleaning, including deep cleaning, disinfection, and routine upkeep. Trusted professionals for spotless spaces.</p>
-            </div>
-            <div class="card taxi flex" id="taxi">
-                <h2>Taxi Services</h2>
-                <hr>
-                <p>Get quick on-demand transportation at any location of your choosing. Certified drivers to get you to your destination both safe and sound.</p>
-            </div>
-            <div class="card janitorial flex" id="janitorial">
-                <h2>Janitorial Services</h2>
-                <hr>
-                <p>Residential and commercial cleaning, including deep cleaning, disinfection, and routine upkeep. Trusted professionals for spotless spaces.</p>
-            </div>
-        </div>
-    </section>
-</body>
+          </section>
+
+          <section class="cards-grid">
+            <article class="service-card catering" data-service-card="catering">
+              <h3>Catering Services</h3>
+              <p>Event catering, private chefs, menu setup, and full service staffing.</p>
+            </article>
+
+            <article class="service-card vehicle" data-service-card="vehicle">
+              <h3>Car Services</h3>
+              <p>Mobile maintenance, diagnostics, repair, and emergency roadside support.</p>
+            </article>
+
+            <article class="service-card home" data-service-card="home">
+              <h3>Home Services</h3>
+              <p>Repairs, installations, assembly, and skilled handyman support on demand.</p>
+            </article>
+
+            <article class="service-card laundry" data-service-card="laundry">
+              <h3>Laundry Services</h3>
+              <p>Pickup, wash, fold, ironing, and drop-off with flexible scheduling.</p>
+            </article>
+
+            <article class="service-card delivery" data-service-card="delivery">
+              <h3>Delivery & Pickup</h3>
+              <p>Parcel dispatch, document runs, food pickup, and same-day local courier.</p>
+            </article>
+
+            <article class="service-card janitorial" data-service-card="janitorial">
+              <h3>Janitorial Services</h3>
+              <p>Home and office deep cleaning, recurring maintenance, and sanitation.</p>
+            </article>
+
+            <article class="service-card taxi" data-service-card="taxi">
+              <h3>Taxi Services</h3>
+              <p>Book safe rides with real-time driver matching and pickup tracking.</p>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
 </html>

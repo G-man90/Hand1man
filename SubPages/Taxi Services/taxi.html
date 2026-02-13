@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taxi Services</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
+    <link rel="stylesheet" href="taxiStyles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+  </head>
+  <body class="service-page" data-service="taxi">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
+
+      <header class="hero">
+        <p class="eyebrow">Handiman Ride</p>
+        <h1>Taxi Services</h1>
+        <p class="subtitle">
+          Book fast local rides with verified drivers. Set pickup and destination
+          points for instant matching.
+        </p>
+        <div class="hero-meta">
+          <span>Verified drivers</span>
+          <span>Live dispatch</span>
+          <span>Transparent fares</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Ride Request</h2>
+          <p>Add your pickup details and schedule a ride.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Trip</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="taxiPickup">Pickup Address</label>
+              <div class="location-search">
+                <input
+                  id="taxiPickup"
+                  data-address-input="taxi"
+                  placeholder="Search pickup location..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="taxiDropoff">Drop-off Address</label>
+              <div class="location-search">
+                <input
+                  id="taxiDropoff"
+                  data-address-input="dropoffTaxi"
+                  placeholder="Search destination..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="taxiUseLocation" data-address-target="taxi" />
+              <label for="taxiUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">Tap map to set pickup pin.</div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Ride Preferences</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="rideType">Ride Type</label>
+                <select id="rideType">
+                  <option>Standard</option>
+                  <option>Comfort</option>
+                  <option>SUV</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="passengerCount">Passengers</label>
+                <input type="number" id="passengerCount" min="1" max="6" value="1" />
+              </div>
+              <div class="input-wrapper">
+                <label for="taxiDate">Date</label>
+                <input type="date" id="taxiDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="taxiTime">Time</label>
+                <input type="time" id="taxiTime" name="time" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Notes</h3>
+            <div class="input-wrapper">
+              <label for="taxiNotes">Driver notes</label>
+              <textarea
+                id="taxiNotes"
+                rows="4"
+                placeholder="Landmark, gate number, or accessibility needs."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="primary-btn">Find Taxi Driver</button>
+            <button type="button" class="ghost-btn">Save Ride</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../shared/app-core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="../shared/service.js"></script>
+  </body>
+</html>

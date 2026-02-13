@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Services</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
+    <link rel="stylesheet" href="homeStyles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+  </head>
+  <body class="service-page" data-service="home">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
+
+      <header class="hero">
+        <p class="eyebrow">Handyman Network</p>
+        <h1>Home Services</h1>
+        <p class="subtitle">
+          Book trusted help for repairs, installs, and upgrades. Pick a time,
+          drop your location, and we will match you with a pro.
+        </p>
+        <div class="hero-meta">
+          <span>Licensed & insured pros</span>
+          <span>Same-day availability</span>
+          <span>Transparent pricing</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Request Details</h2>
+          <p>Tell us what needs fixing and where.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Service</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="homeServiceType">Service Type</label>
+                <select id="homeServiceType" name="serviceType">
+                  <option>Plumbing</option>
+                  <option>Electrical</option>
+                  <option>Furniture Assembly</option>
+                  <option>Appliance Repair</option>
+                  <option>Painting</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="homeUrgency">Urgency</label>
+                <select id="homeUrgency" name="urgency">
+                  <option>Standard (24-48 hrs)</option>
+                  <option>Same-day</option>
+                  <option>Emergency</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Location</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="homeAddress">Service Address</label>
+              <div class="location-search">
+                <input
+                  type="text"
+                  id="homeAddress"
+                  class="address-input"
+                  data-address-input="home"
+                  placeholder="Search for your address..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                id="homeUseLocation"
+                data-address-target="home"
+              />
+              <label for="homeUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">
+                Tap the map to drop a pin or search above to set the exact
+                location.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Schedule</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="homeDate">Date</label>
+                <input type="date" id="homeDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="homeTime">Time</label>
+                <input type="time" id="homeTime" name="time" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Details</h3>
+            <div class="input-wrapper">
+              <label for="homeDetails">Describe the task</label>
+              <textarea
+                id="homeDetails"
+                rows="5"
+                placeholder="Share any access notes, tools required, or parts needed."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="primary-btn">
+              Find a Handyman
+            </button>
+            <button type="button" class="ghost-btn">Save Request</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../shared/app-core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="../shared/service.js"></script>
+  </body>
+</html>

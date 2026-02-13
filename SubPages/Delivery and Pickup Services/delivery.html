@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery & Pickup</title>
+    <link rel="stylesheet" href="../shared/service-base.css" />
+    <link rel="stylesheet" href="deliveryStyles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+  </head>
+  <body class="service-page" data-service="delivery">
+    <main class="page">
+      <a href="../../handiman.html" class="close-btn" aria-label="Back to home"
+        >&times;</a
+      >
+
+      <header class="hero">
+        <p class="eyebrow">Handiman Dispatch</p>
+        <h1>Delivery & Pickup</h1>
+        <p class="subtitle">
+          Book a courier for parcels, food, or documents. Add pickup and drop
+          locations and we will dispatch the nearest driver.
+        </p>
+        <div class="hero-meta">
+          <span>Live driver matching</span>
+          <span>Same-day delivery</span>
+          <span>SMS updates</span>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Delivery Request</h2>
+          <p>Share the pickup and drop details below.</p>
+        </div>
+
+        <form class="form" data-service-form>
+          <div class="form-section">
+            <h3>Stops</h3>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="pickupAddress">Pickup Address</label>
+              <div class="location-search">
+                <input
+                  type="text"
+                  id="pickupAddress"
+                  data-address-input="pickup"
+                  placeholder="Search pickup location..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="input-wrapper address-input-wrapper">
+              <label for="dropoffAddress">Drop-off Address</label>
+              <div class="location-search">
+                <input
+                  type="text"
+                  id="dropoffAddress"
+                  data-address-input="dropoff"
+                  placeholder="Search drop-off location..."
+                  autocomplete="off"
+                />
+                <div class="location-suggestions"></div>
+              </div>
+            </div>
+            <div class="checkbox-wrapper">
+              <input
+                type="checkbox"
+                id="deliveryUseLocation"
+                data-address-target="pickup"
+              />
+              <label for="deliveryUseLocation">Use my current location</label>
+            </div>
+            <div class="map-card">
+              <div id="serviceMap" class="map"></div>
+              <div class="map-note">
+                Tap the map to place a pin for the active address field.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Package</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="packageType">Package Type</label>
+                <select id="packageType">
+                  <option>Document</option>
+                  <option>Small parcel</option>
+                  <option>Food delivery</option>
+                  <option>Fragile item</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="packageSize">Approx. Size</label>
+                <select id="packageSize">
+                  <option>Envelope</option>
+                  <option>Small box</option>
+                  <option>Medium box</option>
+                  <option>Large package</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <label for="deliveryPriority">Priority</label>
+                <select id="deliveryPriority">
+                  <option>Standard (2-4 hrs)</option>
+                  <option>Express (90 min)</option>
+                  <option>Scheduled</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Schedule</h3>
+            <div class="form-grid">
+              <div class="input-wrapper">
+                <label for="deliveryDate">Date</label>
+                <input type="date" id="deliveryDate" name="date" />
+              </div>
+              <div class="input-wrapper">
+                <label for="deliveryTime">Pickup Time</label>
+                <input type="time" id="deliveryTime" name="time" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Notes</h3>
+            <div class="input-wrapper">
+              <label for="deliveryNotes">Driver instructions</label>
+              <textarea
+                id="deliveryNotes"
+                rows="5"
+                placeholder="Gate codes, contact info, or handling notes."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="primary-btn">Find a Courier</button>
+            <button type="button" class="ghost-btn">Save Request</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../shared/app-core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="../shared/service.js"></script>
+  </body>
+</html>
